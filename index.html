@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Advanced To-Do Manager</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts - Variable Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Aurora Background -->
+    <div class="aurora-background"></div>
+    
+    <div class="container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <h1 class="app-title">
+                <i class="fas fa-stars"></i>
+                TaskFlow
+            </h1>
+            <p class="app-subtitle">Task Manager</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section glass-container">
+            <form id="taskForm" class="task-form">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        class="task-input" 
+                        placeholder="What needs to be done?"
+                        autocomplete="off"
+                    >
+                    <div class="error-message" id="errorMessage"></div>
+                </div>
+                
+                <div class="priority-selector">
+                    <label for="prioritySelect" class="priority-label">
+                        <i class="fas fa-flag"></i> Priority:
+                    </label>
+                    <select id="prioritySelect" class="priority-select">
+                        <option value="1">High</option>
+                        <option value="2" selected>Medium</option>
+                        <option value="3">Low</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-add" id="addBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>Add Task</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls-section glass-container">
+            <div class="filter-group">
+                <label class="control-label">
+                    <i class="fas fa-filter"></i> Filter:
+                </label>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fas fa-list"></i> All
+                    </button>
+                    <button class="filter-btn" data-filter="active">
+                        <i class="fas fa-circle"></i> Active
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        <i class="fas fa-check-circle"></i> Completed
+                    </button>
+                </div>
+            </div>
+            
+            <div class="sort-group">
+                <button class="sort-btn" id="sortByPriority">
+                    <i class="fas fa-sort"></i> Sort by Priority
+                </button>
+            </div>
+        </section>
+
+        <!-- Task List Section -->
+        <section class="tasks-section">
+            <div class="tasks-grid">
+                <!-- Active Tasks Column -->
+                <div class="task-column glass-container" id="activeColumn">
+                    <h2 class="column-title">
+                        <i class="fas fa-tasks"></i>
+                        Active Tasks
+                        <span class="task-count" id="activeCount">0</span>
+                    </h2>
+                    <div class="task-list" id="activeTasksList"></div>
+                </div>
+
+                <!-- Completed Tasks Column -->
+                <div class="task-column glass-container" id="completedColumn">
+                    <h2 class="column-title">
+                        <i class="fas fa-check-double"></i>
+                        Completed
+                        <span class="task-count" id="completedCount">0</span>
+                    </h2>
+                    <div class="task-list" id="completedTasksList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>
+                <i class="fas fa-code"></i>
+                Developed by . . . . .
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
